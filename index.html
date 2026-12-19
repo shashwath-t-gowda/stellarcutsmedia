@@ -1,377 +1,200 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stellar Cuts Media | Video Editor & Motion Designer</title>
-    
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Load Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Tailwind Config & Custom CSS -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        cinematic: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#050816',
-                            light: '#f8fafc',
-                            accent: '#4f46e5', // Stellar Blue
-                        }
-                    },
-                    backgroundImage: {
-                        'radial-glow': 'radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.14) 0%, rgba(5, 8, 22, 1) 70%)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom styling for a cinematic feel */
-        body {
-            background-color: #050816;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        
-        .text-glow {
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-        }
-
-        .hover-scale {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        .group:hover .hover-scale {
-            transform: scale(1.05);
-        }
-
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Cinematic Grain Overlay */
-        .grain-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-        
-        /* Formspree Success Message Logic */
-        [data-fs-success] { display: none; }
-        [data-fs-success][data-fs-form-submitted] { display: block; }
-        form[data-fs-form-submitted] { display: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shashwath Gowda | Podcast and long-form video editor</title>
+  <meta name="description" content="I edit podcasts people actually finish. Freelance video editor for podcasts and long-form YouTube.">
+  <meta name="theme-color" content="#141517">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shashwath Gowda, podcast and long-form video editor">
+  <meta property="og:description" content="I edit podcasts people actually finish.">
+  <meta property="og:url" content="https://shashwath-t-gowda.github.io/stellarcutsmedia/">
+  <meta property="og:image" content="https://shashwath-t-gowda.github.io/stellarcutsmedia/images/link-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="preload" as="image" href="media/podcast-split.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="antialiased font-sans selection:bg-brand-accent selection:text-white">
-    <div class="grain-overlay"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-6 px-8 md:px-16 flex justify-between items-center">
-        <div class="font-cinematic font-bold text-xl tracking-widest uppercase">
-            Stellar Cuts<span class="text-brand-accent">.</span>
-        </div>
-        <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide">
-            <a href="#work" class="hover:text-brand-accent transition-colors">Work</a>
-            <a href="#impact" class="hover:text-brand-accent transition-colors">Impact</a>
-            <a href="#contact" class="hover:text-brand-accent transition-colors">Contact</a>
-        </div>
-        <a href="#contact" class="md:hidden text-lg hover:text-brand-accent transition-colors">
-            <i class="fa-regular fa-envelope"></i>
-        </a>
+  <header class="top">
+    <a class="name" href="#main">Shashwath Gowda</a>
+    <nav aria-label="Main">
+      <a href="#podcasts">Podcasts</a>
+      <a href="#results">Results</a>
+      <a href="#long-form">Long-form</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
     </nav>
+    <a class="btn small" href="#contact"><span>Let’s talk</span></a>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-radial-glow">
-        <div class="absolute inset-0 z-0 opacity-20">
-            <!-- Simulated background video/texture element -->
-            <div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop')] bg-cover bg-center mix-blend-luminosity"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-dark/80 to-brand-dark"></div>
-        </div>
+  <main id="main">
 
-        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center">
-            <p class="font-cinematic tracking-[0.3em] text-brand-accent text-sm md:text-base font-semibold mb-6 uppercase fade-in-up">
-                Video Editor & Motion Designer
-            </p>
-            <h1 class="font-cinematic font-black text-5xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-[0.9] text-glow mb-8 fade-in-up" style="transition-delay: 100ms;">
-                Elevating <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-accent to-brand-accent">Brand Narratives</span>
-            </h1>
-            <p class="text-slate-300 text-lg md:text-xl font-light max-w-2xl leading-relaxed mb-12 fade-in-up" style="transition-delay: 200ms;">
-                Partnering with ambitious startups and modern brands to craft high-retention podcasts, talking-head content, and dynamic motion graphics.
-            </p>
-            <a href="#work" class="group relative inline-flex items-center justify-center px-8 py-4 font-semibold text-white bg-brand-accent rounded-full overflow-hidden transition-all hover:scale-105 fade-in-up" style="transition-delay: 300ms;">
-                <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white/10 rounded-full group-hover:w-56 group-hover:h-56"></span>
-                <span class="relative flex items-center gap-2">View My Work <i class="fa-solid fa-arrow-down text-sm"></i></span>
-            </a>
+    <!-- HERO: the headline plays as a raw take, then gets edited. Words inside "cut" are the ones removed -->
+    <section class="hero" data-theme="dark">
+      <div class="hero-top">
+        <h1 id="headline">
+          <span class="sr">I edit podcasts people actually finish.</span>
+          <span class="words" aria-hidden="true"><span class="row"><span class="cut" data-ms="900">So, um,&nbsp;</span><span class="w" data-ms="420">I edit</span> <span class="cut" data-ms="520">like,&nbsp;</span><span class="w" data-ms="500">podcasts</span></span><span class="row"><span class="w" data-ms="400">people</span> <span class="cut" data-ms="680">you know,&nbsp;</span><span class="w" data-ms="460">actually</span> <span class="w" data-ms="540">finish.</span></span></span>
+        </h1>
+        <div class="take" aria-hidden="true">
+          <canvas id="take"></canvas>
+          <div class="take-bar">
+            <div class="switch"><button type="button" tabindex="-1" data-take="raw">Raw take</button><button type="button" tabindex="-1" data-take="cut" class="on">My cut</button></div>
+            <span id="take-time">2.3 seconds</span>
+          </div>
         </div>
+      </div>
+      <div class="hero-low">
+        <div class="hero-copy">
+          <p class="intro">I’m Shashwath, a freelance video editor for podcasts and long-form YouTube. Send me the raw recording and get back an episode that’s ready to publish.</p>
+          <div class="actions">
+            <a class="btn" href="#contact" data-magnet><span>Tell me about your show</span></a>
+            <a class="link" href="#podcasts">See the work</a>
+          </div>
+          <p class="proof"><strong>7K to 59K subscribers</strong> on one podcast while I was editing it.</p>
+        </div>
+        <div class="slot" id="slot"></div>
+      </div>
     </section>
 
-    <!-- About / Services Section -->
-    <section id="impact" class="py-24 px-6 md:px-12 bg-brand-dark/90 relative z-20">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
-            <div class="fade-in-up">
-                <p class="font-cinematic tracking-[0.3em] text-brand-accent text-sm font-semibold mb-4 uppercase">About</p>
-                <h2 class="font-cinematic text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-6">Crafted for brands that want to stand out.</h2>
-                <p class="text-slate-300 text-lg leading-relaxed mb-6">
-                    I help founders, creators, and growing brands turn ideas into cinematic content that feels premium, clear, and built to hold attention.
-                </p>
-                <p class="text-slate-300 text-lg leading-relaxed mb-8">
-                    From podcast edits and talking-head videos to motion graphics and short-form content, every project is shaped for storytelling and audience growth.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-accent text-white font-semibold hover:scale-105 transition-transform">Let's Work Together</a>
-                    <a href="#work" class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-brand-accent/20 text-white hover:border-brand-accent hover:text-brand-accent transition-colors">See Featured Projects</a>
-                </div>
-            </div>
-
-            <div class="fade-in-up rounded-3xl border border-brand-accent/20 bg-brand-dark/70 p-8 backdrop-blur-sm">
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="rounded-2xl border border-brand-accent/20 bg-brand-dark/70 p-5">
-                        <h3 class="text-white font-cinematic font-semibold mb-2">Podcast Editing</h3>
-                        <p class="text-sm text-slate-300">Clean storytelling, pacing, and polished transitions for strong retention.</p>
-                    </div>
-                    <div class="rounded-2xl border border-brand-accent/20 bg-brand-dark/70 p-5">
-                        <h3 class="text-white font-cinematic font-semibold mb-2">Short-Form Content</h3>
-                        <p class="text-sm text-slate-300">Punchy edits for reels, shorts, and social-first growth campaigns.</p>
-                    </div>
-                    <div class="rounded-2xl border border-brand-accent/20 bg-brand-dark/70 p-5">
-                        <h3 class="text-white font-cinematic font-semibold mb-2">Motion Graphics</h3>
-                        <p class="text-sm text-slate-300">Animated visuals that make your message feel premium and memorable.</p>
-                    </div>
-                    <div class="rounded-2xl border border-brand-accent/20 bg-brand-dark/70 p-5">
-                        <h3 class="text-white font-cinematic font-semibold mb-2">Brand Content</h3>
-                        <p class="text-sm text-slate-300">A consistent visual language for creators and modern businesses.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="reel-wrap" data-theme="dark" aria-label="Clips from my edits">
+      <div class="reel" id="reel" data-reel="hero"></div>
     </section>
 
-    <!-- Stats Banner -->
-    <section class="border-y border-brand-accent/20 bg-brand-dark/80 py-8 backdrop-blur-sm relative z-20">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-brand-accent/20">
-            <div class="fade-in-up">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-white mb-2">4+</div>
-                <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Years Experience</div>
-            </div>
-            <div class="fade-in-up" style="transition-delay: 100ms;">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-white mb-2">135+</div>
-                <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Premium Projects</div>
-            </div>
-            <div class="fade-in-up" style="transition-delay: 200ms;">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-brand-accent mb-2">6M+</div>
-                <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Views Generated</div>
-            </div>
-            <div class="fade-in-up" style="transition-delay: 300ms;">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-brand-accent mb-2">150K+</div>
-                <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Subs Grown</div>
-            </div>
+    <!-- PODCASTS -->
+    <section class="work" id="podcasts" data-theme="dark">
+      <h2 class="rise">Podcasts</h2>
+
+      <!-- PODCAST 1. To change the video, replace the ID in data-video and in the link (the part after v=) -->
+      <article class="piece wide">
+        <a class="frame open" data-video="_FsxudS_S1k" data-reel="podcast" href="https://www.youtube.com/watch?v=_FsxudS_S1k" target="_blank" rel="noopener"><span class="tag">Watch the episode</span></a>
+        <div class="caption">
+          <h3>Dr. Bro’s Untold Story</h3>
+          <p>For the Mundhe Banni Podcast. I was lead editor, responsible for the pacing and the motion graphics.</p>
+          <!-- CONFIRM: 1.12M views, 33K likes -->
+          <p class="figure">1.12M views, 33K likes</p>
         </div>
+      </article>
+
+      <div class="duo">
+        <!-- PODCAST 2. CONFIRM: these clips may be shown as Groww work. When you have a YouTube link, add data-video and href like PODCAST 1 -->
+        <article class="piece" data-drift="-30">
+          <div class="frame open" data-reel="groww"></div>
+          <div class="caption">
+            <h3>Groww Kannada</h3>
+            <p>Finance explained with animated charts and titles, for a channel of around 200K subscribers.</p>
+          </div>
+        </article>
+        <!-- PODCAST 3. MISSING: replace the whole frame line with a copy of the PODCAST 1 frame line, then edit the text -->
+        <article class="piece" data-drift="60">
+          <div class="frame open" data-art="voices"><span class="tag todo">Third podcast: link needed</span></div>
+          <div class="caption">
+            <h3>Third podcast</h3>
+            <p>Show name, what you did and one result.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Featured Work Section -->
-    <section id="work" class="py-32 px-6 md:px-12 relative z-20 bg-brand-dark">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-20 fade-in-up">
-                <div>
-                    <h2 class="font-cinematic text-4xl md:text-6xl font-black uppercase tracking-tight text-white">Selected Works</h2>
-                    <p class="text-slate-300 mt-4 max-w-md text-lg">A curated look at some clients, I have worked with.</p>
-                </div>
-            </div>
-
-            <div class="space-y-32">
-                <!-- Project 1: Mundhe Banni -->
-                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center fade-in-up">
-                    <div class="lg:col-span-8 overflow-hidden rounded-2xl relative bg-slate-950 aspect-video shadow-2xl shadow-brand-accent/5">
-                        <!-- REPLACE "YOUR_VIDEO_ID_HERE" with the actual YouTube ID (e.g. dQw4w9WgXcQ) -->
-                        <iframe class="w-full h-full absolute inset-0" src="https://www.youtube.com/embed/_FsxudS_S1k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    </div>
-                    <div class="lg:col-span-4 flex flex-col justify-center">
-                        <div class="flex items-center gap-3 mb-4">
-                            <img src="mundhe_banni.png" alt="Mundhe Banni" class="w-8 h-8 rounded-full border border-white/20 object-cover">
-                            <div class="text-brand-accent text-sm font-bold tracking-widest uppercase">Mundhe Banni Podcast</div>
-                        </div>
-                        <h3 class="text-3xl md:text-4xl font-cinematic font-bold text-white mb-4 leading-tight">Dr. Bro's Untold Story</h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed text-sm md:text-base">
-                            Lead editor for the past 8 months. Brought cinematic pacing and engaging motion graphics that helped scale the channel's audience massively.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="bg-slate-950/80 border border-brand-accent/20 p-4 rounded-xl">
-                                <h4 class="text-[10px] text-slate-400 uppercase tracking-widest mb-1">Channel Growth</h4>
-                                <div class="text-2xl text-white font-cinematic font-bold">7K <i class="fa-solid fa-arrow-right text-brand-accent text-sm mx-1"></i> 59K</div>
-                                <div class="text-xs text-slate-400 mt-1">Subscribers</div>
-                            </div>
-                            <div class="bg-slate-950/80 border border-brand-accent/20 p-4 rounded-xl">
-                                <h4 class="text-[10px] text-slate-400 uppercase tracking-widest mb-1">Top Video</h4>
-                                <div class="text-2xl text-white font-cinematic font-bold">1.12M+</div>
-                                <div class="text-xs text-slate-400 mt-1">Views & 33K+ Likes</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: Groww Kannada -->
-                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center fade-in-up">
-                    <div class="lg:col-span-8 lg:order-2 overflow-hidden rounded-2xl relative bg-slate-950 aspect-video shadow-2xl shadow-brand-accent/5">
-                        <img src="groww_channel.png" alt="Groww Kannada Channel" class="w-full h-full object-cover absolute inset-0">
-                    </div>
-                    <div class="lg:col-span-4 lg:order-1 flex flex-col justify-center">
-                         <div class="flex items-center gap-3 mb-4">
-                            <img src="groww_kannada.png" alt="Groww Kannada" class="w-8 h-8 rounded-full border border-white/20 object-cover">
-                            <div class="text-brand-accent text-sm font-bold tracking-widest uppercase">Groww Kannada</div>
-                        </div>
-                        <h3 class="text-3xl md:text-4xl font-cinematic font-bold text-white mb-4 leading-tight">High-End Finance Content</h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed text-sm md:text-base">
-                            Recently partnered with Groww Kannada to deliver premium, high-retention edits. Focusing on clean, corporate, and engaging financial content for an established viewer base.
-                        </p>
-                        <div class="bg-slate-950/80 border border-brand-accent/20 p-6 rounded-xl">
-                            <h4 class="text-xs text-slate-400 uppercase tracking-widest mb-3">Client Audience</h4>
-                            <div class="flex items-center gap-4">
-                                <div class="text-4xl text-white font-cinematic font-bold">~200K</div>
-                                <div class="text-sm text-slate-400">Subscribers demanding top-tier production quality.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- RESULTS: 59K drawn as 590 dots. CONFIRM every number -->
+    <section class="results" id="results" data-theme="light">
+      <div class="track" id="track"><div class="pin">
+        <div class="results-copy">
+          <h2 class="rise">This podcast had 7,000 subscribers when I started editing it.</h2>
+          <p class="count"><span id="count">59,000</span></p>
+          <p class="key">Mundhe Banni subscribers. Each dot is 100 people, and the dark ones were there at the start.</p>
         </div>
+        <canvas id="dots" role="img" aria-label="590 dots, 70 of them dark, showing growth from 7,000 to 59,000 subscribers"></canvas>
+      </div></div>
+      <p class="sum rise">Across 4+ years and 135+ projects, videos I’ve worked on have passed <strong>6M views</strong> and helped channels add more than <strong>150K subscribers</strong>.</p>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-32 relative overflow-hidden bg-brand-dark/95">
-        <!-- Background elements -->
-        <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1620121692029-d088224ddc74?q=80&w=2032&auto=format&fit=crop')] bg-cover bg-center"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/90 to-transparent"></div>
-        
-        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center fade-in-up">
-            <h2 class="font-cinematic text-5xl md:text-7xl font-black uppercase text-white mb-8">Ready to Scale?</h2>
-            <p class="text-slate-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-                If you are a brand or startup looking for high-end video editing and motion design that actually drives results, let's talk.
-            </p>
-            
-            <!-- Formspree Success Message -->
-            <div data-fs-success class="bg-brand-accent/10 border border-brand-accent/30 text-brand-accent p-8 rounded-xl text-center mb-12 max-w-2xl mx-auto backdrop-blur-sm">
-                <h4 class="font-cinematic text-2xl font-bold mb-2">Message Sent Successfully</h4>
-                <p class="text-gray-300">Thanks for reaching out! I'll get back to you shortly.</p>
-            </div>
-
-            <!-- Formspree Form -->
-            <form id="contact-form" class="max-w-2xl mx-auto text-left space-y-6 mb-16 relative z-20">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-slate-400 mb-2 uppercase tracking-widest">Name</label>
-                        <input type="text" id="name" name="name" required class="w-full bg-slate-950/80 border border-brand-accent/20 rounded-lg p-4 text-white focus:outline-none focus:border-brand-accent transition-colors backdrop-blur-sm" data-fs-field>
-                        <span data-fs-error="name" class="text-red-500 text-xs mt-1 block"></span>
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-slate-400 mb-2 uppercase tracking-widest">Email</label>
-                        <input type="email" id="email" name="email" required class="w-full bg-slate-950/80 border border-brand-accent/20 rounded-lg p-4 text-white focus:outline-none focus:border-brand-accent transition-colors backdrop-blur-sm" data-fs-field>
-                        <span data-fs-error="email" class="text-red-500 text-xs mt-1 block"></span>
-                    </div>
-                </div>
-                <div>
-                    <label for="message" class="block text-sm font-medium text-slate-400 mb-2 uppercase tracking-widest">Project Details</label>
-                    <textarea id="message" name="message" rows="4" required class="w-full bg-slate-950/80 border border-brand-accent/20 rounded-lg p-4 text-white focus:outline-none focus:border-brand-accent transition-colors resize-none backdrop-blur-sm" data-fs-field></textarea>
-                    <span data-fs-error="message" class="text-red-500 text-xs mt-1 block"></span>
-                </div>
-                <button type="submit" data-fs-submit-btn class="w-full bg-brand-accent text-white font-cinematic font-bold uppercase tracking-widest py-4 rounded-lg hover:bg-indigo-400 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
-                    Send Message
-                </button>
-            </form>
-            
-            <div class="text-center mb-8">
-                <span class="text-sm text-slate-400 tracking-widest uppercase mb-4 block">Or drop me an email directly</span>
-                <a href="mailto:shashwath.stg@gmail.com" class="text-xl md:text-3xl font-cinematic font-bold text-white border-b-2 border-transparent hover:border-brand-accent transition-colors duration-300">
-                    shashwath.stg@gmail.com
-                </a>
-            </div>
-            
-            <div class="mt-16 pt-16 border-t border-brand-accent/20 flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="font-cinematic font-bold text-xl tracking-widest uppercase">
-                    Stellar Cuts<span class="text-brand-accent">.</span>
-                </div>
-                <div class="text-slate-400 text-sm">
-                    &copy; <span id="year"></span> Stellar Cuts Media. All rights reserved.
-                </div>
-                <!-- <div class="flex gap-6">
-                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
-                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
-                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-vimeo text-xl"></i></a>
-                </div> -->
-            </div>
+    <!-- LONG-FORM -->
+    <section class="long" id="long-form" data-theme="dark">
+      <h2 class="rise">Long-form</h2>
+      <!-- DOCUMENTARY. MISSING: replace the frame line with a copy of the PODCAST 1 frame line (keep class="frame open scope") -->
+      <article class="piece wide">
+        <div class="frame open scope" data-art="ridges"><span class="tag todo">Documentary: link needed</span></div>
+        <div class="caption">
+          <h3>Documentary</h3>
+          <p>One long story, held together by pictures, pace and sound.</p>
         </div>
+      </article>
+      <!-- CHESS. MISSING: add data-video="YOUTUBE_ID" to the board below and it becomes clickable -->
+      <article class="chess">
+        <div class="board-wrap" id="board-wrap"><div class="board" id="board" role="img" aria-label="A chess game playing itself"></div><span class="tag todo">Chess video: link needed</span></div>
+        <div class="caption">
+          <h3>My own faceless chess channel</h3>
+          <p>No host and no studio. I started this channel myself, so I know what it takes to hold attention with nobody on screen.</p>
+        </div>
+      </article>
     </section>
 
-    <script>
-        // Set current year in footer
-        document.getElementById('year').textContent = new Date().getFullYear();
+    <!-- PROCESS: the picture changes with the step you are reading -->
+    <section class="process" id="process" data-theme="dark">
+      <h2 class="rise">What happens to your recording</h2>
+      <div class="passes">
+        <div class="monitor"><canvas id="passes" aria-hidden="true"></canvas></div>
+        <ol>
+          <li class="now"><h3>The cut</h3><p>Rambling, false starts and dead air come out. The pauses that matter stay in.</p></li>
+          <li><h3>The cameras</h3><p>The shot follows whoever is talking, and catches the reaction when that’s the better moment.</p></li>
+          <li><h3>The sound</h3><p>Voices are cleaned up and levelled, so nobody has to reach for the volume.</p></li>
+          <li><h3>The graphics</h3><p>Titles, captions and charts go in where they help someone follow along.</p></li>
+        </ol>
+      </div>
+      <p class="sum rise">You share the raw files and I send a first cut. You leave notes, I make the changes, and you get a file that’s ready to upload.</p>
+    </section>
 
-        // Navbar background change on scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-brand-dark/90', 'backdrop-blur-md', 'border-b', 'border-brand-accent/20');
-                navbar.classList.remove('py-6');
-                navbar.classList.add('py-4');
-            } else {
-                navbar.classList.remove('bg-brand-dark/90', 'backdrop-blur-md', 'border-b', 'border-brand-accent/20');
-                navbar.classList.add('py-6');
-                navbar.classList.remove('py-4');
-            }
-        });
+    <!-- ABOUT -->
+    <section class="about" id="about" data-theme="light">
+      <!-- YOUR PHOTO: save it as images/shashwath.jpg, then replace <i class="chip me"><span>SG</span></i> with
+           <i class="chip me"><img src="images/shashwath.jpg" alt=""></i> -->
+      <p class="story" id="story">I’m Shashwath <i class="chip me"><span>SG</span></i> and podcasts <i class="chip"><img src="media/podcast-cam-b.jpg" alt=""></i> are my main thing. I also edit documentaries and faceless videos, <i class="chip knight"><span>♞&#xFE0E;</span></i> where the edit has to do all the talking. This used to be an agency called Stellar Cuts Media. Now it’s just me, so the person you talk to is the person who edits your show.</p>
 
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
+      <div class="faq">
+        <h2 class="rise">Before you get in touch</h2>
+        <div>
+          <details><summary>What does it cost?</summary><p>It depends on episode length, the number of cameras and how often you publish. Tell me about your show and I’ll send you a clear quote.</p></details>
+          <details><summary>Some of your work isn’t in English. Does that matter?</summary><p>Those shows are in Kannada, an Indian language. I edit in English too, and the pacing, camera choices, sound and graphics work the same way.</p></details>
+          <details><summary>What if I don’t like the first cut?</summary><p>Tell me what isn’t working and I’ll change it. We agree on the number of revision rounds before I start.</p></details>
+          <details><summary>Is the time difference a problem?</summary><p>No. Leave notes whenever it suits you and I’ll work through them. For calls, we’ll pick a time that works in your time zone.</p></details>
+        </div>
+      </div>
+    </section>
 
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target); // Run once
-                }
-            });
-        }, observerOptions);
+    <!-- CONTACT -->
+    <section class="contact" id="contact" data-theme="dark">
+      <canvas id="voice" aria-hidden="true"></canvas>
+      <div class="contact-in">
+        <h2 class="rise">Got an episode sitting on a hard drive?</h2>
+        <p>Send me a link to your show and tell me what’s bugging you about it. I’ll tell you honestly if I’m the right editor.</p>
+        <div class="actions">
+          <!-- This button appears once you add your calendar link at the top of script.js -->
+          <a class="btn" id="book" href="#contact" data-magnet hidden><span>Book a call</span></a>
+          <a class="btn" id="mail" data-magnet href="mailto:shashwath.stg@gmail.com?subject=Editing%20my%20show&body=Hi%20Shashwath%2C%0A%0AMy%20show%3A%20%0AWhat%20I%20need%20help%20with%3A%20%0A"><span>Email me</span></a>
+          <button class="link" id="copy" type="button"><span id="address">shashwath.stg@gmail.com</span><em>Copy</em></button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        document.querySelectorAll('.fade-in-up').forEach(element => {
-            observer.observe(element);
-        });
-    </script>
+  <footer data-theme="dark">
+    <p>Shashwath Gowda, podcast and long-form editor</p>
+    <p>&copy; <span id="year">2026</span></p>
+  </footer>
 
-    <!-- Formspree Vanilla JS Scripts -->
-    <script>
-        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-        formspree('initForm', { formElement: '#contact-form', formId: 'mpqndvnb' });
-    </script>
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  <button class="motion" id="motion" type="button" hidden>Animations are off on this device. Turn on</button>
+  <div class="cursor" id="cursor" aria-hidden="true">Play</div>
+  <dialog id="theatre" aria-label="Video player"><div class="screen"></div><button type="button" class="close">Close</button></dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
