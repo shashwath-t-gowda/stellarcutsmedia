@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stellar Cuts Media | Video Editor & Motion Designer</title>
+    <title>Stellar Cuts Media | Long-Form & Podcast Video Editor</title>
     
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -83,6 +83,29 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
         
+        /* Animations (skipped when the visitor has motion turned off) */
+        .line-mask { display: block; padding: 0.04em 0; }
+        [role="tablist"] { position: relative; }
+        .tab-pill { position: absolute; left: 0; top: 0; border-radius: 999px; background: #4f46e5; }
+        [role="tab"] { position: relative; z-index: 1; }
+        .play-badge { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5, 8, 22, 0.35); opacity: 0; transition: opacity 0.25s; }
+        .play-badge i { width: 44px; height: 44px; border-radius: 999px; background: #4f46e5; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+        .work-card:hover .play-badge, .work-card:focus-visible .play-badge { opacity: 1; }
+        @media (prefers-reduced-motion: no-preference) {
+            .line-mask { overflow: hidden; }
+            .line-rise { display: block; animation: line-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+            @keyframes line-rise { from { transform: translateY(110%); } to { transform: none; } }
+            .hero-zoom { animation: hero-zoom 18s ease-out both; }
+            @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+            .work-card { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s; }
+            .work-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(79, 70, 229, 0.18); }
+            .work-card.waiting { opacity: 0; }
+            .tab-pill.ready { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in-up { opacity: 1; transform: none; transition: none; }
+        }
+
         /* Formspree Success Message Logic */
         [data-fs-success] { display: none; }
         [data-fs-success][data-fs-form-submitted] { display: block; }
@@ -111,24 +134,35 @@
     <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-radial-glow">
         <div class="absolute inset-0 z-0 opacity-20">
             <!-- Simulated background video/texture element -->
-            <div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop')] bg-cover bg-center mix-blend-luminosity"></div>
+            <div class="hero-zoom w-full h-full bg-[url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop')] bg-cover bg-center mix-blend-luminosity"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-dark/80 to-brand-dark"></div>
         </div>
 
         <div class="relative z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center">
             <p class="font-cinematic tracking-[0.3em] text-brand-accent text-sm md:text-base font-semibold mb-6 uppercase fade-in-up">
-                Video Editor & Motion Designer
+                Long-Form & Podcast Video Editor
             </p>
-            <h1 class="font-cinematic font-black text-5xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-[0.9] text-glow mb-8 fade-in-up" style="transition-delay: 100ms;">
-                Elevating <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-accent to-brand-accent">Brand Narratives</span>
+            <h1 class="font-cinematic font-black text-5xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-[0.9] text-glow mb-8">
+                <span class="line-mask"><span class="line-rise">Elevating</span></span>
+                <span class="line-mask"><span class="line-rise" style="animation-delay: 150ms;"><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-accent to-brand-accent">Brand Narratives</span></span></span>
             </h1>
             <p class="text-slate-300 text-lg md:text-xl font-light max-w-2xl leading-relaxed mb-12 fade-in-up" style="transition-delay: 200ms;">
-                Partnering with ambitious startups and modern brands to craft high-retention podcasts, talking-head content, and dynamic motion graphics.
+                Partnering with podcasts, creators and modern brands to craft high-retention podcast episodes, documentaries and long-form YouTube videos.
             </p>
             <a href="#work" class="group relative inline-flex items-center justify-center px-8 py-4 font-semibold text-white bg-brand-accent rounded-full overflow-hidden transition-all hover:scale-105 fade-in-up" style="transition-delay: 300ms;">
                 <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white/10 rounded-full group-hover:w-56 group-hover:h-56"></span>
                 <span class="relative flex items-center gap-2">View My Work <i class="fa-solid fa-arrow-down text-sm"></i></span>
             </a>
+        </div>
+    </section>
+
+    <!-- Client Logos -->
+    <section aria-label="Clients" class="relative z-20 bg-brand-dark py-7 px-6 border-t border-brand-accent/10">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-10 gap-y-4 fade-in-up">
+            <span class="text-[11px] text-slate-500 uppercase tracking-[0.3em]">Worked with</span>
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-300"><img src="images/client-groww.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Groww</span>
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-300"><img src="images/client-mundhe-banni.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Mundhe Banni</span>
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-300"><img src="images/client-bharatvaarta.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Bharatvaarta</span>
         </div>
     </section>
 
@@ -142,7 +176,7 @@
                     I help founders, creators, and growing brands turn ideas into cinematic content that feels premium, clear, and built to hold attention.
                 </p>
                 <p class="text-slate-300 text-lg leading-relaxed mb-8">
-                    From podcast edits and talking-head videos to motion graphics and short-form content, every project is shaped for storytelling and audience growth.
+                    From podcast edits and documentaries to faceless long-form videos and motion graphics, every project is shaped for storytelling and audience growth.
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-accent text-white font-semibold hover:scale-105 transition-transform">Let's Work Together</a>
@@ -157,8 +191,8 @@
                         <p class="text-sm text-slate-300">Clean storytelling, pacing, and polished transitions for strong retention.</p>
                     </div>
                     <div class="rounded-2xl border border-brand-accent/20 bg-brand-dark/70 p-5">
-                        <h3 class="text-white font-cinematic font-semibold mb-2">Short-Form Content</h3>
-                        <p class="text-sm text-slate-300">Punchy edits for reels, shorts, and social-first growth campaigns.</p>
+                        <h3 class="text-white font-cinematic font-semibold mb-2">Long-Form &amp; Documentary</h3>
+                        <p class="text-sm text-slate-300">Story-led documentaries and faceless YouTube videos built for watch time.</p>
                     </div>
                     <div class="rounded-2xl border border-brand-accent/20 bg-brand-dark/70 p-5">
                         <h3 class="text-white font-cinematic font-semibold mb-2">Motion Graphics</h3>
@@ -177,87 +211,247 @@
     <section class="border-y border-brand-accent/20 bg-brand-dark/80 py-8 backdrop-blur-sm relative z-20">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-brand-accent/20">
             <div class="fade-in-up">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-white mb-2">4+</div>
+                <div class="text-3xl md:text-5xl font-cinematic font-bold text-white mb-2" data-count="4+">4+</div>
                 <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Years Experience</div>
             </div>
             <div class="fade-in-up" style="transition-delay: 100ms;">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-white mb-2">135+</div>
+                <div class="text-3xl md:text-5xl font-cinematic font-bold text-white mb-2" data-count="135+">135+</div>
                 <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Premium Projects</div>
             </div>
             <div class="fade-in-up" style="transition-delay: 200ms;">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-brand-accent mb-2">6M+</div>
+                <div class="text-3xl md:text-5xl font-cinematic font-bold text-brand-accent mb-2" data-count="6M+">6M+</div>
                 <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Views Generated</div>
             </div>
             <div class="fade-in-up" style="transition-delay: 300ms;">
-                <div class="text-3xl md:text-5xl font-cinematic font-bold text-brand-accent mb-2">150K+</div>
+                <div class="text-3xl md:text-5xl font-cinematic font-bold text-brand-accent mb-2" data-count="150K+">150K+</div>
                 <div class="text-xs md:text-sm text-slate-400 uppercase tracking-widest">Subs Grown</div>
             </div>
         </div>
     </section>
 
     <!-- Featured Work Section -->
-    <section id="work" class="py-32 px-6 md:px-12 relative z-20 bg-brand-dark">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-20 fade-in-up">
-                <div>
-                    <h2 class="font-cinematic text-4xl md:text-6xl font-black uppercase tracking-tight text-white">Selected Works</h2>
-                    <p class="text-slate-300 mt-4 max-w-md text-lg">A curated look at some clients, I have worked with.</p>
+    <section id="work" class="py-28 px-6 md:px-12 relative z-20 bg-brand-dark">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-cinematic text-4xl md:text-6xl font-black uppercase tracking-tight text-white mb-10 fade-in-up">Selected Work</h2>
+
+            <!-- Featured video: change the ID after /embed/ to swap it -->
+            <figure class="fade-in-up">
+                <div class="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 shadow-2xl shadow-brand-accent/5">
+                    <iframe class="w-full h-full absolute inset-0" src="https://www.youtube.com/embed/KIQquBlzHDI" title="Groww Telugu documentary" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
+                <figcaption class="mt-4 flex items-center gap-3 text-sm text-slate-400">
+                    <img src="images/client-groww.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full">
+                    <span><span class="text-white font-semibold">Documentary · Groww Telugu</span>, for one of India's largest listed fintech companies.</span>
+                </figcaption>
+            </figure>
+
+            <div role="tablist" aria-label="Work by type" class="mt-16 mb-8 flex flex-wrap gap-3">
+                <button type="button" role="tab" id="tab-podcasts" aria-controls="panel-podcasts" aria-selected="true" class="px-6 py-2.5 rounded-full border border-brand-accent/30 text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Podcasts</button>
+                <button type="button" role="tab" id="tab-documentary" aria-controls="panel-documentary" aria-selected="false" class="px-6 py-2.5 rounded-full border border-brand-accent/30 text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Documentary</button>
+                <button type="button" role="tab" id="tab-faceless" aria-controls="panel-faceless" aria-selected="false" class="px-6 py-2.5 rounded-full border border-brand-accent/30 text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Faceless</button>
             </div>
 
-            <div class="space-y-32">
-                <!-- Project 1: Mundhe Banni -->
-                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center fade-in-up">
-                    <div class="lg:col-span-8 overflow-hidden rounded-2xl relative bg-slate-950 aspect-video shadow-2xl shadow-brand-accent/5">
-                        <!-- REPLACE "YOUR_VIDEO_ID_HERE" with the actual YouTube ID (e.g. dQw4w9WgXcQ) -->
-                        <iframe class="w-full h-full absolute inset-0" src="https://www.youtube.com/embed/_FsxudS_S1k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    </div>
-                    <div class="lg:col-span-4 flex flex-col justify-center">
-                        <div class="flex items-center gap-3 mb-4">
-                            <img src="mundhe_banni.png" alt="Mundhe Banni" class="w-8 h-8 rounded-full border border-white/20 object-cover">
-                            <div class="text-brand-accent text-sm font-bold tracking-widest uppercase">Mundhe Banni Podcast</div>
+            <div role="tabpanel" id="panel-podcasts" aria-labelledby="tab-podcasts">
+                <p class="mb-6 text-sm text-slate-400">Lead editor on the Mundhe Banni Podcast, which grew from 7K to 68K subscribers.</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                    <a href="https://www.youtube.com/watch?v=_FsxudS_S1k" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/_FsxudS_S1k/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Dr. Bro's Untold Story</h3>
+                            <p class="mt-1 text-xs text-slate-500">2M+ views · 41K+ likes</p>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-cinematic font-bold text-white mb-4 leading-tight">Dr. Bro's Untold Story</h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed text-sm md:text-base">
-                            Lead editor for the past 8 months. Brought cinematic pacing and engaging motion graphics that helped scale the channel's audience massively.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="bg-slate-950/80 border border-brand-accent/20 p-4 rounded-xl">
-                                <h4 class="text-[10px] text-slate-400 uppercase tracking-widest mb-1">Channel Growth</h4>
-                                <div class="text-2xl text-white font-cinematic font-bold">7K <i class="fa-solid fa-arrow-right text-brand-accent text-sm mx-1"></i> 59K</div>
-                                <div class="text-xs text-slate-400 mt-1">Subscribers</div>
-                            </div>
-                            <div class="bg-slate-950/80 border border-brand-accent/20 p-4 rounded-xl">
-                                <h4 class="text-[10px] text-slate-400 uppercase tracking-widest mb-1">Top Video</h4>
-                                <div class="text-2xl text-white font-cinematic font-bold">1.12M+</div>
-                                <div class="text-xs text-slate-400 mt-1">Views & 33K+ Likes</div>
-                            </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=P362-Jgrqjc" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/P362-Jgrqjc/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Groww Kannada</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">How to Build a Career as an RJ | RJ Pradeep</h3>
                         </div>
-                    </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=7BG4Kls-xM0" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/7BG4Kls-xM0/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Groww Kannada</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Can a Software Business Make Crores? | Rohith Bhat</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=WxxJU2tGdjM" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/WxxJU2tGdjM/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Groww Kannada</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">How to Start a Noni Business | Amrith Noni</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=OmEKxKXIQsg" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/OmEKxKXIQsg/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Kamal Karanth: Building One of India's Top Recruitment Firms</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=a77avqxZZlo" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/a77avqxZZlo/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Why Don't Indian Kids Have a Doll That Looks Like Them?</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=qzHPq8StF3M" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/qzHPq8StF3M/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">He Couldn't Raise ₹50,000. Now It's a ₹600 Cr Company</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=oh1iTGr0K4I" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/oh1iTGr0K4I/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">200 Outlets, ₹400 Crore, Zero Investors</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=GaAVsM1RIok" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/GaAVsM1RIok/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">60% in PUC. Stanford Still Said Yes. How?</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=P_-KqBIoqHs" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/P_-KqBIoqHs/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Delivery Boys Earn ₹40,000 a Month? The Shocking Truth</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=0zt7iP03x0w" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/0zt7iP03x0w/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Everyone's Wrong About AI Killing IT Jobs</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=aJRSa4qwdp4" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/aJRSa4qwdp4/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">The Bengaluru Scientist Who Solved What America Couldn't</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=XiNwzF26cE8" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/XiNwzF26cE8/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">AI Is Changing Careers. Most Students Aren't Ready</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=IMlMUIZ5VTg" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/IMlMUIZ5VTg/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">"1000 Days": The Rule Every Founder Should Know</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=pHtPvCvKTQM" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/pHtPvCvKTQM/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">From Pledging His Last Gold to a ₹30 Cr Tea Business</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=2BH8CJYIXpo" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/2BH8CJYIXpo/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">How a Self-Taught Marketer Created a ₹1500 Cr Empire</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=p_MucJvDy3Q" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/p_MucJvDy3Q/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">Building an ₹800 Crore Company from Udupi | Rohith Bhat</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=8BZDRmEsT_w" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/8BZDRmEsT_w/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">India Loves Gold. He Gave a New Way to Own It</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=ydYNYhNsK9Y" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/ydYNYhNsK9Y/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Mundhe Banni</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">From a Job at Oberoi to Creating 1000s of Jobs</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=6--wkCmpWQA" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/6--wkCmpWQA/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Bharatvaarta</span>
+                            <h3 class="mt-1 text-xs md:text-sm text-white leading-snug">“India Needs A New Constitution” | Prof. Gautam Desiraju</h3>
+                        </div>
+                    </a>
                 </div>
-
-                <!-- Project 2: Groww Kannada -->
-                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center fade-in-up">
-                    <div class="lg:col-span-8 lg:order-2 overflow-hidden rounded-2xl relative bg-slate-950 aspect-video shadow-2xl shadow-brand-accent/5">
-                        <img src="groww_channel.png" alt="Groww Kannada Channel" class="w-full h-full object-cover absolute inset-0">
-                    </div>
-                    <div class="lg:col-span-4 lg:order-1 flex flex-col justify-center">
-                         <div class="flex items-center gap-3 mb-4">
-                            <img src="groww_kannada.png" alt="Groww Kannada" class="w-8 h-8 rounded-full border border-white/20 object-cover">
-                            <div class="text-brand-accent text-sm font-bold tracking-widest uppercase">Groww Kannada</div>
+            </div>
+            <div role="tabpanel" id="panel-documentary" aria-labelledby="tab-documentary" hidden>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a href="https://www.youtube.com/watch?v=KIQquBlzHDI" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/KIQquBlzHDI/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">Groww Telugu</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">Crores from Flowers: One Small Idea That Changed a Life</h3>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-cinematic font-bold text-white mb-4 leading-tight">High-End Finance Content</h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed text-sm md:text-base">
-                            Recently partnered with Groww Kannada to deliver premium, high-retention edits. Focusing on clean, corporate, and engaging financial content for an established viewer base.
-                        </p>
-                        <div class="bg-slate-950/80 border border-brand-accent/20 p-6 rounded-xl">
-                            <h4 class="text-xs text-slate-400 uppercase tracking-widest mb-3">Client Audience</h4>
-                            <div class="flex items-center gap-4">
-                                <div class="text-4xl text-white font-cinematic font-bold">~200K</div>
-                                <div class="text-sm text-slate-400">Subscribers demanding top-tier production quality.</div>
-                            </div>
+                    </a>
+                </div>
+            </div>
+            <div role="tabpanel" id="panel-faceless" aria-labelledby="tab-faceless" hidden>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a href="https://www.youtube.com/watch?v=4AdduqSRAio" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/4AdduqSRAio/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">HighChess</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">Why You Keep Blundering in Chess (No BS)</h3>
                         </div>
-                    </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=HI2pNGHGwAY" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/HI2pNGHGwAY/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">HighChess</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">Why Your "Good" Moves Keep Losing Games</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=9QQ5qDpscYY" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/9QQ5qDpscYY/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">HighChess</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">Give Me 9 Minutes and I'll Teach You the London System</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=dqgdQNJCVA4" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/dqgdQNJCVA4/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">HighChess</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">I Only Play 3 Chess Openings and Here's Why You Should Too</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=2zH6xtzvXYU" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/2zH6xtzvXYU/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">HighChess</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">How to Actually Get Better at Chess (No BS)</h3>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=pSlO0UdGBjk" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
+                        <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/pSlO0UdGBjk/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-brand-accent">HighChess</span>
+                            <h3 class="mt-1 text-sm text-white leading-snug">Win Their Queen in 8 Moves</h3>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -329,6 +523,67 @@
     </section>
 
     <script>
+        // Work category tabs
+        const tabButtons = document.querySelectorAll('[role="tab"]');
+        tabButtons.forEach(tab => tab.addEventListener('click', () => {
+            tabButtons.forEach(t => {
+                t.setAttribute('aria-selected', t === tab);
+                document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
+            });
+        }));
+
+        const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+        // Sliding highlight behind the selected tab
+        const tabList = document.querySelector('[role="tablist"]');
+        const pill = document.createElement('span');
+        pill.className = 'tab-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        tabList.prepend(pill);
+        const movePill = () => {
+            const t = tabList.querySelector('[aria-selected="true"]');
+            pill.style.width = t.offsetWidth + 'px';
+            pill.style.height = t.offsetHeight + 'px';
+            pill.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+        };
+        new ResizeObserver(movePill).observe(tabList);
+        tabButtons.forEach(t => new ResizeObserver(movePill).observe(t));
+        tabButtons.forEach(t => t.addEventListener('click', () => { pill.classList.add('ready'); movePill(); }));
+
+        // Thumbnails appear one after another, and again on each tab switch
+        if (motionOK) {
+            const cards = document.querySelectorAll('.work-card');
+            const cardObserver = new IntersectionObserver(entries => {
+                entries.filter(e => e.isIntersecting).forEach((e, i) => {
+                    cardObserver.unobserve(e.target);
+                    e.target.classList.remove('waiting');
+                    e.target.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }],
+                        { duration: 450, delay: Math.min(i, 11) * 55, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
+                });
+            });
+            const reveal = card => { card.classList.add('waiting'); cardObserver.unobserve(card); cardObserver.observe(card); };
+            cards.forEach(reveal);
+            tabButtons.forEach(t => t.addEventListener('click', () =>
+                document.getElementById(t.getAttribute('aria-controls')).querySelectorAll('.work-card').forEach(reveal)));
+        }
+
+        // Headline numbers count up when they scroll into view
+        if (motionOK) {
+            const countObserver = new IntersectionObserver(entries => entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                countObserver.unobserve(e.target);
+                const [, end, suffix] = e.target.dataset.count.match(/^(\d+)(.*)$/);
+                const start = performance.now();
+                const tick = now => {
+                    const p = Math.min((now - start) / 1400, 1);
+                    e.target.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            }), { threshold: 0.6 });
+            document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+        }
+
         // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
 
