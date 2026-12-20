@@ -106,6 +106,10 @@
             .fade-in-up { opacity: 1; transform: none; transition: none; }
         }
 
+        /* Video lists longer than four scroll inside their own box */
+        .video-grid.scrolls { position: relative; overflow-y: auto; padding: 6px 8px 6px 2px; scrollbar-width: thin; scrollbar-color: #4f46e5 transparent; }
+        .video-grid.scrolls:not(.at-end) { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+
         /* Formspree Success Message Logic */
         [data-fs-success] { display: none; }
         [data-fs-success][data-fs-form-submitted] { display: block; }
@@ -131,7 +135,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-radial-glow">
+    <section class="relative min-h-[calc(100vh-8rem)] min-h-[calc(100svh-8rem)] flex items-center justify-center pt-24 pb-10 overflow-hidden bg-radial-glow">
         <div class="absolute inset-0 z-0 opacity-20">
             <!-- Simulated background video/texture element -->
             <div class="hero-zoom w-full h-full bg-[url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop')] bg-cover bg-center mix-blend-luminosity"></div>
@@ -157,12 +161,12 @@
     </section>
 
     <!-- Client Logos -->
-    <section aria-label="Clients" class="relative z-20 bg-brand-dark py-7 px-6 border-t border-brand-accent/10">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-10 gap-y-4 fade-in-up">
-            <span class="text-[11px] text-slate-500 uppercase tracking-[0.3em]">Worked with</span>
-            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-300"><img src="images/client-groww.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Groww</span>
-            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-300"><img src="images/client-mundhe-banni.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Mundhe Banni</span>
-            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-300"><img src="images/client-bharatvaarta.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Bharatvaarta</span>
+    <section aria-label="Clients" class="relative z-20 bg-brand-dark py-6 px-4 sm:px-6 border-t border-brand-accent/10">
+        <div class="max-w-5xl mx-auto grid grid-cols-3 gap-y-4 sm:flex sm:items-center sm:justify-center sm:gap-x-10 fade-in-up">
+            <span class="col-span-3 text-center text-[11px] text-slate-500 uppercase tracking-[0.3em]">Worked with</span>
+            <span class="flex flex-col sm:flex-row items-center gap-2 sm:gap-2.5 text-center text-xs sm:text-sm font-medium text-slate-300"><img src="images/client-groww.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Groww</span>
+            <span class="flex flex-col sm:flex-row items-center gap-2 sm:gap-2.5 text-center text-xs sm:text-sm font-medium text-slate-300"><img src="images/client-mundhe-banni.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Mundhe Banni</span>
+            <span class="flex flex-col sm:flex-row items-center gap-2 sm:gap-2.5 text-center text-xs sm:text-sm font-medium text-slate-300"><img src="images/client-bharatvaarta.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full border border-white/10">Bharatvaarta</span>
         </div>
     </section>
 
@@ -245,15 +249,15 @@
                 </figcaption>
             </figure>
 
-            <div role="tablist" aria-label="Work by type" class="mt-16 mb-8 flex flex-wrap gap-3">
-                <button type="button" role="tab" id="tab-podcasts" aria-controls="panel-podcasts" aria-selected="true" class="px-6 py-2.5 rounded-full border border-brand-accent/30 text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Podcasts</button>
-                <button type="button" role="tab" id="tab-documentary" aria-controls="panel-documentary" aria-selected="false" class="px-6 py-2.5 rounded-full border border-brand-accent/30 text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Documentary</button>
-                <button type="button" role="tab" id="tab-faceless" aria-controls="panel-faceless" aria-selected="false" class="px-6 py-2.5 rounded-full border border-brand-accent/30 text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Faceless</button>
+            <div role="tablist" aria-label="Work by type" class="mt-16 mb-8 flex flex-wrap gap-2 sm:gap-3">
+                <button type="button" role="tab" id="tab-podcasts" aria-controls="panel-podcasts" aria-selected="true" class="px-3 sm:px-6 py-2.5 rounded-full border border-brand-accent/30 text-xs sm:text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Podcasts</button>
+                <button type="button" role="tab" id="tab-documentary" aria-controls="panel-documentary" aria-selected="false" class="px-3 sm:px-6 py-2.5 rounded-full border border-brand-accent/30 text-xs sm:text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Documentary</button>
+                <button type="button" role="tab" id="tab-faceless" aria-controls="panel-faceless" aria-selected="false" class="px-3 sm:px-6 py-2.5 rounded-full border border-brand-accent/30 text-xs sm:text-sm font-semibold text-slate-300 hover:border-brand-accent aria-selected:border-transparent aria-selected:text-white transition-colors">Faceless</button>
             </div>
 
             <div role="tabpanel" id="panel-podcasts" aria-labelledby="tab-podcasts">
                 <p class="mb-6 text-sm text-slate-400">Lead editor on the Mundhe Banni Podcast, which grew from 7K to 68K subscribers.</p>
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                <div class="video-grid grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     <a href="https://www.youtube.com/watch?v=_FsxudS_S1k" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
                         <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/_FsxudS_S1k/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
                         <div class="p-3">
@@ -398,7 +402,7 @@
                 </div>
             </div>
             <div role="tabpanel" id="panel-documentary" aria-labelledby="tab-documentary" hidden>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="video-grid grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     <a href="https://www.youtube.com/watch?v=KIQquBlzHDI" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
                         <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/KIQquBlzHDI/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
                         <div class="p-4">
@@ -409,7 +413,7 @@
                 </div>
             </div>
             <div role="tabpanel" id="panel-faceless" aria-labelledby="tab-faceless" hidden>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="video-grid grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     <a href="https://www.youtube.com/watch?v=4AdduqSRAio" target="_blank" rel="noopener" class="work-card group block rounded-xl overflow-hidden border border-brand-accent/20 bg-slate-950/80 hover:border-brand-accent transition-colors">
                         <div class="relative aspect-video overflow-hidden"><img src="https://i.ytimg.com/vi/4AdduqSRAio/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover hover-scale"><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span></div>
                         <div class="p-4">
@@ -583,6 +587,28 @@
             }), { threshold: 0.6 });
             document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
         }
+
+        // Show four videos at a time; the rest scroll inside the box
+        document.querySelectorAll('.video-grid').forEach(grid => {
+            const cards = grid.querySelectorAll('.work-card');
+            if (cards.length <= 4) return;
+            grid.classList.add('scrolls');
+            grid.tabIndex = 0;
+            const hint = document.createElement('p');
+            hint.className = 'mt-3 text-center text-xs text-slate-500';
+            hint.textContent = 'Scroll inside to see all ' + cards.length + ' videos';
+            grid.after(hint);
+            const atEnd = () => grid.classList.toggle('at-end', grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 4);
+            const fit = () => {
+                if (!grid.offsetWidth) return;
+                const bottom = Math.max(...[...cards].slice(0, 4).map(c => c.offsetTop + c.offsetHeight));
+                grid.style.maxHeight = (bottom + 44) + 'px';
+                atEnd();
+            };
+            grid.addEventListener('scroll', atEnd, { passive: true });
+            new ResizeObserver(fit).observe(grid);
+            new ResizeObserver(fit).observe(cards[0]);
+        });
 
         // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
